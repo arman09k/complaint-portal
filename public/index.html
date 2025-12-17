@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <h2>Complaint Portal</h2>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="login.html">Admin</a></li>
+       <li><a href="track.html">Track Complaint</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Submit Your Complaint</h1>
+    <form id="complaintForm" enctype="multipart/form-data">
+      <label>Subject <span style="color:red">*</span></label>
+      <input type="text" name="subject" id="subject" required placeholder="Enter complaint subject">
+
+      <label>Description <span style="color:red">*</span></label>
+      <textarea name="description" id="description" required placeholder="Describe your issue"></textarea>
+
+      <label>Upload Images (optional, up to 5)</label>
+      <input type="file" name="images" id="images" multiple accept="image/*" />
+
+      <button type="submit">Submit Complaint</button>
+    </form>
+    <p id="message"></p>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

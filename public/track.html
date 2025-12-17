@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Complaint Status</title>
+  <link rel="stylesheet" href="./css/track.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Track Your Complaint</h2>
+    <p>Enter your Complaint ID to check the current status</p>
+
+    <form id="trackForm">
+      <input type="text" id="complaintId" placeholder="Enter Complaint ID" required />
+      <button type="submit">Track</button>
+    </form>
+
+    <div id="result" class="result-box"></div>
+  </div>
+
+  <script>
+    document.getElementById("trackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const trackingId = document.getElementById("complaintId").value.trim();
+      const resultBox = document.getElementById("result");
+      resultBox.innerHTML = "Checking...";
+
+      try {
+        const res = await fetch(`http://localhost:5000/api/${trackingId}`);
+        const data = await res.json();
+
+        if (!res.ok) {
+          resultBox.innerHTML = `<p class="error">${data.message || 'Complaint not found'}</p>`;
+          return;
+        }
+
+        resultBox.innerHTML = `
+          <div class="status-card">
+            <h3>Status: ${data.status}</h3>
+            <p><b>Submitted On:</b> ${new Date(data.createdAt).toLocaleDateString()}</p>
+            <p><b>Discription:</b> ${data.description}</p>
+          </div>
+        `;
+      } catch (err) {
+        resultBox.innerHTML = `<p class="error">Error fetching complaint status</p>`;
+        console.log(err)
+      }
+    });
+  </script>
+</body>
+</html>

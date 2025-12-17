@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <h2>Admin Dashboard</h2>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><button id="logoutBtn">Logout</button></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>All Complaints</h1>
+    <div id="complaintsList"></div>
+  </div>
+
+  <!-- Image viewer modal -->
+  <div id="imageViewer" class="image-viewer hidden" aria-hidden="true">
+    <button class="iv-close" id="ivClose" aria-label="Close viewer">✕</button>
+    <button class="iv-nav iv-prev" id="ivPrev" aria-label="Previous image">‹</button>
+    <div class="iv-slide-wrap">
+      <img id="ivImage" src="" alt="Complaint image">
+      <div id="ivCaption" class="iv-caption"></div>
+    </div>
+    <button class="iv-nav iv-next" id="ivNext" aria-label="Next image">›</button>
+    <div id="ivIndex" class="iv-index"></div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
